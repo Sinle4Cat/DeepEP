@@ -25,6 +25,10 @@ def __getattr__(name):
         from .errors import NotifyWaitAborted
 
         return NotifyWaitAborted
+    if name == "EngramBuffer":
+        from .buffers.engram import EngramBuffer
+
+        return EngramBuffer
     # Keep package import metadata-only; Direct helpers load Torch on demand.
     if name in {"topk_idx_t", "Handle", "Slot", "SlotState"}:
         from .backends import direct

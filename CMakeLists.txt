@@ -45,6 +45,7 @@ target_link_options(_C PRIVATE -Wl,-z,relro,-z,now,-z,noexecstack)
 # SDKs are external dependencies. Never embed checkout/toolkit absolute RPATHs.
 set_target_properties(_C PROPERTIES INSTALL_RPATH "$ORIGIN" INSTALL_RPATH_USE_LINK_PATH FALSE)
 install(TARGETS _C LIBRARY DESTINATION .)
+install(FILES csrc/engram/engram_fetch.hpp csrc/engram/ubmem_runtime.cpp csrc/engram/engram_pybind.cpp DESTINATION _engram_src)
 include(cmake/Direct.cmake)
 separate_arguments(_torch_flags NATIVE_COMMAND "${TORCH_CXX_FLAGS}")
 # Torch's CXX_STANDARD is not inherited by targets that link against it.
